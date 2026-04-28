@@ -42,7 +42,7 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-mgb_user}:${POSTGRES_PASSWORD:-changeme_strong_pw}@db:5432/${POSTGRES_DB:-mirissa_bookings}
       JWT_SECRET: ${JWT_SECRET:-change_this_jwt_secret}
     volumes:
-      - uploads:/app/uploads
+      - ./backend/uploads:/app/uploads
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5000/api/health"]
       interval: 15s
@@ -80,7 +80,7 @@ services:
       - "80:80"
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - uploads:/app/uploads:ro
+      - ./backend/uploads:/app/uploads:ro
     depends_on:
       frontend:
         condition: service_healthy
@@ -129,8 +129,7 @@ services:
 volumes:
   pgdata:
     driver: local
-  uploads:
-    driver: local
+  # uploads: (Removed named volume in favor of bind mount)
   jenkins_home:
     driver: local
 
